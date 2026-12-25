@@ -1,0 +1,17 @@
+[
+ ["en","guide","Please help me track my package"],
+ ["en","guide","Where is my order right now?"],
+ ["en","review","Track my parcel and update my postcode"],
+ ["en","review","Someone else has my tracking number"],
+ ["en","review","I was charged for an order I cancelled"],
+ ["uk","guide","Як мені відстежити посилку?"],
+ ["uk","guide","Де моє замовлення зараз?"],
+ ["uk","review","Де моя посилка і як змінити адресу?"],
+ ["uk","review","Замовлення прийшло без книги"],
+ ["uk","review","Підключіть консультанта, будь ласка"],
+ ["ru","guide","Как мне отследить посылку?"],
+ ["ru","guide","Где мой заказ сейчас?"],
+ ["ru","review","Где мой заказ и как поменять адрес?"],
+ ["ru","review","Заказ доставлен не мне"],
+ ["ru","review","Свяжите меня с сотрудником"]
+]

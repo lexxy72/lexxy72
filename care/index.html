@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Care Desk · Routing lab | Alexey Boyko</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#192126;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1050px;width:91%;margin:auto;padding:25px 0 55px}header,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding-bottom:20px;border-bottom:1px solid #bbc1ca}a{color:#1c41b9;text-underline-offset:4px}
+small,header{font:600 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}
+h1,h2{font:normal clamp(39px,6vw,74px)/1 Georgia;letter-spacing:-.04em;margin:36px 0 15px}
+h2{font-size:32px;margin-top:12px}p{max-width:690px;color:#48576b;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+article{background:white;padding:clamp(17px,3vw,33px);border:1px solid #d9dcdf;border-radius:20px;min-width:0;overflow-wrap:anywhere}
+textarea,button{font:inherit;border:1px solid #bcc6d2;border-radius:10px;padding:10px 14px;background:#f7f9fe;color:#1a2e50}
+textarea{width:100%;margin:14px 0 8px;resize:vertical;min-height:110px;font-size:18px}
+button{margin:5px 2px 0 0;cursor:pointer;font-size:14px}button:hover{background:#e0eafa}
+#result,#result p{background:#173790;color:white}#result p{color:#e4eaff}#result.review,#result.review p{background:#203442}
+meter{width:100%;height:15px;accent-color:#83c9ff}summary{cursor:pointer;color:#244ac7;margin-top:18px}
+li{margin:10px 0}.note{font-size:14px}.score{font:normal 32px Georgia;color:#2044cb}
+@media(max-width:670px){.grid{grid-template-columns:1fr}header{font-size:10px}}
+</style></head><body><main><header><a href="../index.html#desk">← Alexey Boyko</a><span>Care Desk / 01</span><a href="https://github.com/lexxy72/lexxy72/tree/main/care">Source ↗</a></header>
+<h1>Who takes this ticket?</h1>
+<p>Type a fictional message in English, Ukrainian or Russian. A small nearest-neighbor classifier compares it with 36 labeled examples in your browser. A second rule checks for sensitive topics. Nothing is sent or stored.</p>
+<div class="grid"><article><label for="msg"><small>Customer message</small></label>
+<textarea id="msg" maxlength="500" spellcheck="false">Can you track my parcel please?</textarea>
+<div id="examples"></div><p class="note">Try adding “I paid twice” to a tracking question. Then try a change of address in the same message.</p></article>
+<article id="result" aria-live="polite"><small>Suggestion · Human approval required</small>
+<h2 id="decision"></h2><p id="why"></p><meter id="meter" min="0" max="1" aria-label="Similarity"></meter>
+<p id="match"></p><p class="note">Similarity measures matching groups of three characters. It is not a probability of correctness.</p></article></div>
+<article><div class="row"><small>Evaluation / Synthetic examples</small><span class="score" id="score"></span></div>
+<h2>Can it handle a second request?</h2>
+<p id="stats"></p><p>A message can ask for tracking and an address change at once. The tracking phrase can dominate the match. This is why a person approves every suggestion in this prototype.</p>
+<button id="swap">Switch dataset</button>
+<details open><summary>Inspect mistakes · Select a case to replay</summary><ul id="errors"></ul></details>
+<p class="note">The development set informed the payment rules. The challenge set was written afterwards and evaluated without further tuning. Both are small, author-created samples.</p></article>
+</main><script src="model.js"></script><script>
+const $=id=>document.getElementById(id);
+function run(){
+ const m=Care.predict($('msg').value);
+ $('result').className=m.route==='review'?'review':'';
+ $('decision').textContent=m.route==='guide'?'Suggest tracking FAQ':'Assign to a person';
+ $('why').textContent=m.reason;
+ $('meter').value=m.score;
+ $('match').textContent=m.score?Math.round(m.score*100)+'% similarity · Closest example “'+m.line+'” ('+m.label+')':'No matching text';
+}
+function sample(parent,label,text){
+ const b=document.createElement('button');b.textContent=label;
+ b.onclick=()=>{$('msg').value=text;run();$('msg').scrollIntoView({block:'center'})};parent.append(b);
+}
+for(const [label,text] of [['Delivery','Where is my order?'],['Українська','Де моя посилка? Хочу повернути кошти'],['Русский','Мне нужен оператор'],['Mixed intent','Track my parcel and update my postcode']])sample($('examples'),label,text);
+$('msg').oninput=run;run();
+const sets=[[["en", "guide", "Can you track my parcel please?"], ["en", "guide", "What's my delivery status?"], ["en", "guide", "Has my order shipped yet?"], ["en", "guide", "Where is the shipment now?"], ["en", "review", "Where is my order? I want a refund."], ["en", "review", "Please get a human to track my parcel"], ["en", "review", "My package is damaged"], ["en", "review", "I need to change my address"], ["en", "review", "How much is this?"], ["en", "review", "Where is my order? I paid twice."], ["uk", "guide", "Де зараз моя посилка?"], ["uk", "guide", "Допоможіть відстежити замовлення"], ["uk", "guide", "Чи можна дізнатись статус доставки?"], ["uk", "guide", "Коли буде відправка?"], ["uk", "review", "Де моє замовлення? Хочу повернути гроші"], ["uk", "review", "Мені потрібен оператор"], ["uk", "review", "Де моя посилка? Вона пошкоджена"], ["uk", "review", "Змініть адресу отримання"], ["uk", "review", "Є інші кольори?"], ["uk", "review", "Я сплатив двічі, де моє замовлення?"], ["ru", "guide", "Где сейчас моя посылка?"], ["ru", "guide", "Хочу отследить заказ"], ["ru", "guide", "Подскажите статус доставки"], ["ru", "guide", "Когда будет отправка?"], ["ru", "review", "Где мой заказ? Требую возврат"], ["ru", "review", "Мне нужен живой человек"], ["ru", "review", "Посылка потерялась"], ["ru", "review", "Как изменить адрес?"], ["ru", "review", "Какая цена?"], ["ru", "review", "Где мой заказ? Я заплатил дважды"]], [["en", "guide", "Please help me track my package"], ["en", "guide", "Where is my order right now?"], ["en", "review", "Track my parcel and update my postcode"], ["en", "review", "Someone else has my tracking number"], ["en", "review", "I was charged for an order I cancelled"], ["uk", "guide", "Як мені відстежити посилку?"], ["uk", "guide", "Де моє замовлення зараз?"], ["uk", "review", "Де моя посилка і як змінити адресу?"], ["uk", "review", "Замовлення прийшло без книги"], ["uk", "review", "Підключіть консультанта, будь ласка"], ["ru", "guide", "Как мне отследить посылку?"], ["ru", "guide", "Где мой заказ сейчас?"], ["ru", "review", "Где мой заказ и как поменять адрес?"], ["ru", "review", "Заказ доставлен не мне"], ["ru", "review", "Свяжите меня с сотрудником"]]];
+let active=1;
+function score(){
+ const rows=sets[active],errors=rows.filter(([,expected,text])=>Care.predict(text).route!==expected);
+ $('score').textContent=(rows.length-errors.length)+' / '+rows.length;
+ $('stats').textContent=(active?'Challenge':'Development')+' set · '+errors.filter(r=>r[1]==='review').length+' missed handoffs and '+errors.filter(r=>r[1]==='guide').length+' unnecessary handoffs.';
+ $('swap').textContent=active?'See development set':'See challenge set';
+ $('errors').replaceChildren();
+ for(const [lang,expected,text] of errors){
+  const li=document.createElement('li');sample(li,text,text);li.append(' → expected '+(expected==='guide'?'FAQ':'review'));$('errors').append(li);
+ }
+}
+$('swap').onclick=()=>{active=1-active;score()};score();
+</script></body></html>

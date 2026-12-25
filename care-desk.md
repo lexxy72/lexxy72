@@ -1,5 +1,7 @@
 # Care Desk / Who takes the next message?
 
+[Try the free-text classifier](https://lexxy72.github.io/lexxy72/care/) · [Model, API and evaluation notes](care/README.md)
+
 A multilingual shop can answer routine delivery questions consistently. A refund request or a confused customer needs a human owner.
 
 ![Care Desk interactive preview](desk.png)

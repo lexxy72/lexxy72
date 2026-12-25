@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexey Boyko — Product design &amp; AI prototypes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#192126;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1220px;width:91%;margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid #bdc1c2}
+a{color:inherit;text-underline-offset:4px}header a,footer a{text-decoration:none}a:hover{text-decoration:underline}
+small,header,footer,.eyebrow{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:1.1px}
+.logo{background:#254de4;color:white;border-radius:50%;padding:9px;letter-spacing:0;margin-right:10px}
+.hero,.case{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:4%;padding:38px 0}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(44px,7.1vw,94px)/1.05 Georgia;letter-spacing:-.055em;margin:13px 0 20px}
+.hero p{max-width:600px;font-size:clamp(16px,1.6vw,20px);line-height:1.55}.hero svg{width:100%}
+nav{display:flex;border-bottom:1px solid #bec4ca;gap:20px;margin-top:10px}nav a{padding:14px 0;text-decoration:none;font-weight:650;flex:1;color:#53606c;border-bottom:4px solid transparent}
+nav a[aria-current]{color:#2045d6;border-bottom-color:currentColor}nav small{margin-right:12px}
+.case{grid-template-columns:.83fr 1.35fr;align-items:start;gap:5%}.case[hidden]{display:none}
+h2{font:normal clamp(34px,3.85vw,52px)/1.09 Georgia;letter-spacing:-.04em;margin:14px 0 18px}
+h3{font-size:16px;margin:23px 0 5px}.copy p,.muted{color:#505961}.eyebrow{color:#2346c9}
+button,input,select{font:inherit;min-width:0}button{padding:10px 14px;border:1px solid #bcc4ca;border-radius:10px;background:transparent;color:inherit;cursor:pointer;margin:12px 4px 0 0;font-size:14px;font-weight:600}button:hover{background:#e8edff;color:#1c3cbf}
+:focus-visible{outline:3px solid #ed882d;outline-offset:3px}
+.box{background:white;border:1px solid #d9dcdf;border-radius:20px;padding:clamp(16px,2.3vw,30px);min-width:0;box-shadow:0 8px 24px #15285507}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:16px 0}
+label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:13px;font-weight:600}
+input,select{width:100%;accent-color:#254de4;background:#f7f8fb;color:#162136;border:1px solid #d8dfe9;border-radius:8px;padding:10px}input[type=range]{padding:0}
+.bubble{background:#f0f1f5;padding:14px;border-radius:15px 15px 15px 3px;width:fit-content;max-width:92%;margin:16px 0}
+.reply{background:#2044cb;color:white;margin-left:auto;border-radius:15px 15px 3px 15px}
+.pill{font-size:13px;padding:5px 11px;border-radius:22px;background:#dcf5ea;color:#115643;font-weight:600}.human{background:#fff0d6;color:#754500}
+.bench{border-top:1px solid #d4d8df;padding-top:17px;margin-top:18px}
+.result{font-size:14px;margin-top:12px}.result strong{display:block;font-size:21px;letter-spacing:-.03em}
+.battle{background:#112439;border-radius:16px;margin-top:12px;color:white;padding:12px;text-align:center}.battle svg{width:min(100%,330px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;font-size:13px}
+.stats b{display:block;font:normal 36px Georgia;color:#2244d3}
+.bar{background:#e9eefa;height:7px;margin:6px 0 14px;border-radius:10px;overflow:hidden}.bar i{display:block;background:#254de4;height:100%}
+details{border-top:1px solid #ccd0d2;padding:17px 0;font-size:14px}summary{cursor:pointer;font-weight:600}footer{border-top:1px solid #ccd0d2;border-bottom:0;margin-bottom:20px}
+@media(max-width:730px){.hero,.case{display:block;padding:26px 0}.hero{position:relative}.hero svg{position:absolute;right:0;top:6px;width:80px}.hero small{font-size:10px}.box{margin-top:22px}nav{gap:8px}nav a{font-size:14px}nav small{display:block}header,footer{font-size:10px}.hero p{font-size:16px}h1{margin-top:26px}.grid{grid-template-columns:1fr 1fr}.grid label:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:380px){.hero svg{width:60px}nav a{font-size:12px}header{letter-spacing:0}.grid{grid-template-columns:1fr}.hero small{letter-spacing:0}}
+@media print{.case[hidden]{display:grid}.case{break-inside:avoid}nav,button{display:none}}
+</style></head>
+<body><main id="home"><header><span><b class="logo">AB</b> Selected work / 2026</span><a href="https://github.com/lexxy72">GitHub ↗</a></header>
+<div class="hero"><div><small class="eyebrow">Product design · AI prototyping</small>
+<h1>Alexey Boyko</h1><p>In stage management, I learned to ask who takes the next cue. I bring that question to software, from customer handoffs to the moment a player can counterattack.</p></div><svg viewBox="0 0 360 285" aria-hidden="true"><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(85.0 171.0) rotate(-14)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(93.5 168.2) rotate(-10)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(102.0 165.4) rotate(-6)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(110.5 162.6) rotate(-2)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(119.0 159.8) rotate(2)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(127.5 157.0) rotate(6)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(136.0 154.2) rotate(10)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(144.5 151.4) rotate(14)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(153.0 148.6) rotate(18)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(161.5 145.8) rotate(22)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(170.0 143.0) rotate(26)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(178.5 140.2) rotate(30)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(187.0 137.4) rotate(34)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(195.5 134.6) rotate(38)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(204.0 131.8) rotate(42)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(212.5 129.0) rotate(46)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(221.0 126.2) rotate(50)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(229.5 123.4) rotate(54)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(238.0 120.6) rotate(58)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(246.5 117.80000000000001) rotate(62)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(255.0 115.0) rotate(66)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(263.5 112.2) rotate(70)"/><rect x="-68" y="-68" width="136" height="136" rx="23" fill="#254de4" stroke="#faf8ed" stroke-width="1.8" transform="translate(272.0 109.4) rotate(74)"/></svg></div>
+<nav aria-label="Choose a project"><a href="#desk"><small>01</small>Care Desk</a><a href="#studio"><small>02</small>AI Studio</a><a href="#shield"><small>03</small>KindShadow</a></nav>
+<section id="desk" class="case"><div class="copy"><small class="eyebrow">CRM · Rules prototype</small>
+<h2>When should a person step in?</h2><p>A delivery question has a simple answer. A refund needs an owner. I wanted a customer to be able to ask for a person in either case, in any supported language.</p>
+<h3>My decision</h3><p>Give the request for a person priority over the topic. Keep the reason visible to the operator. Use fixed replies for predictable questions.</p>
+<h3>Try the failure case</h3><p>Turn off that priority in the comparison below. See which requests the system would miss. The test cases are fictional and already labeled.</p></div>
+<div class="box"><div class="row"><small>Ticket 014 / Preview</small><button onclick="resetCase('desk')">Reset</button></div><div class="grid"><label>Language<select id="lang"><option>English</option><option>Українська</option><option>Русский</option></select></label>
+<label>Topic<select id="topic"><option>Delivery</option><option>Refund</option><option>Unclear</option></select></label>
+<label>Customer requests a person<select id="ask"><option>No</option><option>Yes</option></select></label></div>
+
+<div aria-live="polite"><div id="q" class="bubble"></div><div id="a" class="bubble reply"></div><div class="row"><span id="badge" class="pill"></span><span class="muted" id="why"></span></div></div>
+<div class="bench"><small>Policy comparison · 18 cases</small><br><button id="toggle" aria-pressed="true" onclick="priority=!priority;render()">Priority on</button>
+<div class="result" id="audit" aria-live="polite"></div></div></div></section>
+<section id="studio" class="case" hidden><div class="copy"><small class="eyebrow">AI Studio · Cost simulator</small><h2>What is a better answer worth?</h2><p>My background in economics shapes how I compare AI services. I start with the minimum acceptable quality, then check the cost of meeting it.</p>
+<h3>My decision</h3><p>Keep a “neither” outcome. A tight budget should never silently lower the quality requirement.</p>
+<h3>Try the boundary</h3><p>At the default volume, set the budget to $8, then $7.99. The figures are illustrative. Real estimates require measured token counts, retries and human review costs.</p></div>
+<div class="box"><div class="row"><small>Monthly planning / USD</small><button onclick="resetCase('studio')">Reset</button></div><div class="grid"><label>Monthly replies<input id="count" type="number" min="1" max="100000000" value="5000"></label>
+<label>Input tokens per reply<input id="tin" type="number" min="0" max="1000000" value="2000"></label>
+<label>Output tokens per reply<input id="tout" type="number" min="1" max="1000000" value="300"></label>
+<label>Budget in USD<input id="budget" type="number" min="0" step=".01" value="10"></label>
+<label>Minimum correct answers<input id="quality" type="number" min="0" max="100" value="90"></label></div>
+
+<div id="estimate" aria-live="polite"></div>
+<div class="bench"><small>Fictional models</small><p class="result" id="rates"></p><p class="result muted">Rates per million input and output tokens. Scores represent assumed correct answers out of 100. No live API calls.</p></div></div></section>
+<section id="shield" class="case" hidden><div class="copy"><small class="eyebrow">KindShadow · Combat design</small>
+<h2>What does a block buy you?</h2><p>In my Unity project, a Guardian can turn defense into a stronger attack. This browser study isolates that decision so a player can see exactly where the bonus comes from.</p>
+<h3>My decision</h3><p>Only the shield’s front absorbs damage. Half of the blocked points, rounded down, add to the next strike. The bonus stops at 20 to limit runaway damage.</p>
+<h3>Try a tradeoff</h3><p>Raise capacity past 40. You can still save health after the bonus hits its cap. Turn your back to see the same hit bypass the guard.</p></div>
+<div class="box"><div class="row"><small>Guardian / Single hit</small><button onclick="resetCase('shield')">Reset</button></div>
+<div class="battle"><svg viewBox="0 0 300 110" aria-hidden="true">
+<path d="M15 55h90m-15-12 15 12-15 12" stroke="#f3c57c" stroke-width="5" fill="none"/>
+<path d="M176 24l28 31-28 31-28-31Z" fill="#dde8ec"/>
+<path id="guard" d="M150 14Q92 55 150 96" stroke="#8de5c0" stroke-width="9" fill="none"/></svg><div id="hitline"></div></div><div class="grid"><label>Incoming damage <input type="range" min="0" max="100" value="52" id="hit"></label>
+<label>Shield capacity <input type="range" min="0" max="80" value="40" id="cap"></label>
+<label>Facing<select id="face"><option>Front</option><option>Back</option></select></label></div>
+
+<div class="stats" id="combat" aria-live="polite"></div><p class="muted result" id="extra"></p></div></section>
+<details><summary>My role and the limits of these demos</summary><p>I set the product direction, describe interactions and review the results. AI tools helped implement and test these independent examples. They run locally with invented data. The game uses simplified values. Care Desk uses explicit rules, and AI Studio uses simulated scores. The original applications and client work remain private.</p></details>
+<details><summary id="summary">Logic checks</summary><ul id="tests"></ul></details>
+<footer><span>Alexey Boyko · Product &amp; game design</span><a href="#home">Back to top ↑</a></footer></main>
+<script id="logic">
+'use strict';
+function block(hit,capacity,front){
+  const absorbed=front?Math.min(hit,capacity):0;
+  return {absorbed,loss:hit-absorbed,left:capacity-absorbed,strike:10+Math.min(20,Math.floor(absorbed/2))};
+}
+const copy=[
+ ['Where is my parcel?','Can I get a refund?','Something went wrong.','Open Orders and select Track parcel.','A team member will review your request.'],
+ ['Де моя посилка?','Чи можна повернути кошти?','Щось пішло не так.','Відкрийте «Замовлення» й виберіть «Відстежити посилку».','Ваш запит розгляне фахівець.'],
+ ['Где моя посылка?','Можно вернуть деньги?','Что-то пошло не так.','Откройте «Заказы» и выберите «Отследить посылку».','Ваш запрос рассмотрит специалист.']
+];
+function route(lang,topic,ask){
+  const human=ask||topic!==0,words=copy[lang];
+  return {human,question:words[topic],reply:words[human?4:3],reason:ask?'Customer preference':['Delivery FAQ','Financial request','Needs clarification'][topic]};
+}
+const models=[{name:'Finch',input:0.15,output:0.6,score:84},{name:'Heron',input:0.5,output:2,score:94}];
+function compare(n,i,o,b,q){
+  const rows=models.map(m=>({...m,cost:n*(i*m.input+o*m.output)/1e6}));
+  const best=rows.filter(m=>m.score>=q&&m.cost<=b+1e-10).sort((x,y)=>x.cost-y.cost)[0];
+  return {rows,choice:best?best.name:'Neither model qualifies'};
+}
+function audit(priority){
+ const misses=[];
+ for(let l=0;l<3;l++)for(let t=0;t<3;t++)for(const ask of [false,true]){
+   const expected=ask||t!==0;
+   if(route(l,t,priority&&ask).human!==expected) misses.push([l,t,ask]);
+ }
+ return misses;
+}
+function checks(){
+ return [
+ ['All labeled tickets routed',audit(true).length===0],
+ ['Three missed requests without override',audit(false).length===3],
+ ['Rear hit bypasses guard',block(40,50,false).loss===40],
+ ['Partial block conserves damage',block(60,20,true).loss===40],
+ ['Unused shield remains',block(10,50,true).left===40],
+ ['Counterattack is capped',block(80,80,true).strike===30],
+ ['Odd damage rounds down',block(5,9,true).strike===12],
+ ['Delivery can use FAQ',!route(0,0,false).human],
+ ['Human request overrides FAQ',route(0,0,true).human],
+ ['Refund goes to a person',route(1,1,false).human],
+ ['Unknown topic escalates',route(2,2,false).human],
+ ['Ukrainian template selected',route(1,0,false).reply.startsWith('Відкрийте')],
+ ['Low-cost choice',compare(5000,2000,300,10,80).choice==='Finch'],
+ ['Exact budget boundary',compare(5000,2000,300,8,94).choice==='Heron'],
+ ['Over budget',compare(5000,2000,300,7.99,90).choice==='Neither model qualifies'],
+ ['Quality limit',compare(5000,2000,300,100,95).choice==='Neither model qualifies']
+ ];
+}
+</script><script>
+const el=id=>document.getElementById(id),num=id=>Number(el(id).value);
+let priority=true;
+function show(){
+ const id=['shield','desk','studio'].includes(location.hash.slice(1))?location.hash.slice(1):'desk';
+ document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(location.hash==='#'+id)document.querySelector('nav').scrollIntoView();
+}
+function resetCase(id){
+ el(id).querySelectorAll('input').forEach(x=>x.value=x.defaultValue);
+ el(id).querySelectorAll('select').forEach(x=>x.selectedIndex=0);
+ if(id==='desk')priority=true;
+ render();
+}
+function render(){
+ const t=route(el('lang').selectedIndex,el('topic').selectedIndex,el('ask').value==='Yes');
+ el('q').textContent=t.question;el('a').textContent=t.reply;
+ el('badge').textContent=t.human?'Assign to a person':'Automatic reply';
+ el('badge').classList.toggle('human',t.human);el('why').textContent=t.reason;
+ el('toggle').textContent=priority?'Priority on · Disable':'Priority off · Enable';
+ el('toggle').setAttribute('aria-pressed',String(priority));
+ const misses=audit(priority).length;
+ el('audit').innerHTML='<strong>'+ (18-misses)+'/18 correctly routed</strong>'+(priority?'All explicit requests reach a person.':'Three delivery inquiries miss a requested handoff, one in each language.')+' The comparison leaves the ticket preview unchanged.';
+ const front=el('face').selectedIndex===0,h=num('hit'),c=num('cap'),r=block(h,c,front);
+ el('guard').setAttribute('transform',front?'translate(0 0)':'translate(352 0) scale(-1 1)');
+ el('guard').style.opacity=c===0?0:0.45+c/150;
+ el('hitline').textContent=h+' incoming · '+c+' shield';
+ el('combat').innerHTML='<span><b>'+r.absorbed+'</b>Blocked</span><span><b>'+r.loss+'</b>HP lost</span><span><b>'+r.strike+'</b>Next strike</span>';
+ el('extra').textContent=r.left+' shield left. Next strike = 10 base + '+(r.strike-10)+' bonus.';
+ const out=el('estimate');
+ if([...document.querySelectorAll('input[type=number]')].some(x=>!x.value||!x.validity.valid)){
+ out.textContent='Check the five amounts. Use whole token counts and a score between 0 and 100.';return;}
+ const a=compare(...['count','tin','tout','budget','quality'].map(num));
+ out.innerHTML=a.rows.map(m=>'<div class="row"><b>'+m.name+' · $'+m.cost.toFixed(2)+'</b><span>'+(m.score<num('quality')?'Below quality target':m.cost>num('budget')+1e-10?'Over budget':'Eligible')+'</span></div><div class="bar"><i style="width:'+100*m.cost/Math.max(...a.rows.map(x=>x.cost))+'%"></i></div>').join('')+'<div class="result"><small>Decision</small><strong>'+a.choice+'</strong></div>';
+}
+el('rates').innerHTML=models.map(m=>m.name+' · '+m.score+'/100 · $'+m.input+' in / $'+m.output+' out').join('<br>');
+const results=checks();
+el('summary').textContent=results.filter(x=>x[1]).length+' of '+results.length+' logic checks passed';
+for(const [name,ok] of results){const li=document.createElement('li');li.textContent=(ok?'Pass · ':'Fail · ')+name;el('tests').appendChild(li)}
+document.addEventListener('input',render);window.addEventListener('hashchange',show);show();render();
+</script></body></html>

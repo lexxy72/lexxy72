@@ -1,16 +1,30 @@
 # Alexey Boyko
-**Product design · AI-assisted prototyping · Game systems**
+**AI product prototyping · multilingual agent evaluations · systems design**
 
-I studied business economics and worked in stage management. Both taught me to ask what happens when a plan breaks. Today I use small, interactive prototypes to test the decisions behind software products.
+I studied business economics and worked in stage management. I build practical prototypes, test failure cases, and shape the next iteration from evidence. My current focus is **reliable multilingual AI workflows with clear evaluation, conservative fallback, and cost controls**.
 
-**[Try Care Desk · Type a support message](https://lexxy72.github.io/lexxy72/care/)** · [Model and evaluation](https://github.com/lexxy72/lexxy72/tree/main/care)
+## Featured technical experiment · Care Desk v2
+
+**[Benchmark dashboard](https://lexxy72.github.io/lexxy72/care/benchmark-v2.html)** · [Reproduce the evaluation](care/NEBIUS-EXPERIMENT.md) · [Code and synthetic dataset](care/) · [Try the original demo](https://lexxy72.github.io/lexxy72/care/)
+
+On a new 60-message synthetic English/Ukrainian/Russian challenge, the conservative v2 routing candidate improved from **36/60 to 46/60 correct**. Required reviews missed: **10/36 → 0/36**. It still unnecessarily escalates 14/24 simple guidance cases; this is the next experiment, not a production-ready result.
+
+The public repository contains the unchanged baseline, candidate, frozen synthetic test data, reproducible metrics and a controlled opt-in Nebius Token Factory adapter. **Zero remote calls are made by default.** Live open-model inference and independent human evaluation remain planned, not claimed.
+
+```sh
+git clone https://github.com/lexxy72/lexxy72.git
+cd lexxy72/care
+node benchmark-v2.cjs
+node --test test.cjs triage-v2.test.cjs compare-nebius.test.cjs
+node compare-nebius.cjs
+```
 
 **[Open the interactive portfolio](https://lexxy72.github.io/lexxy72/)** · [Download the portfolio](https://github.com/lexxy72/lexxy72/archive/refs/heads/main.zip) 
 
 For offline use, extract the archive and open **index.html**. All three demos work offline.
 
 ## 01 / Care Desk
-**When should a customer reach a person?** I compared a rules-based handoff with a local classifier in English, Ukrainian and Russian. On 15 new synthetic cases, it missed four handoffs. Replay the mistakes in your browser and inspect the optional Nebius API adapter.
+**When should a customer reach a person?** I compared a rules-based handoff with a local classifier in English, Ukrainian and Russian. The original model missed four handoffs on the 15-case challenge; the v2 policy corrected those model failures. Replay the original mistakes and inspect the optional Nebius model comparison.
 
 [Read the routing study](care-desk.md) · [See the interface](desk.png)
 
@@ -28,4 +42,4 @@ For offline use, extract the archive and open **index.html**. All three demos wo
 
 I define product behavior, specify interactions and review iterations. I use AI tools to generate implementation code and tests. These public examples use fictional data and simplified mechanics. The original applications, client materials and game assets are private.
 
-[Source](index.html) · [Run the checks](test.cjs) with `node test.cjs` or open the checks panel in the browser.
+[Source](index.html) · [Portfolio checks](test.cjs) with `node test.cjs` · [AI evaluation and limitations](care/NEBIUS-EXPERIMENT.md). No client data, private application source, or credentials are included.

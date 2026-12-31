@@ -4,6 +4,18 @@
 
 Should a support operator send tracking instructions or investigate a request? This prototype recommends a route. The operator retains control. The browser does not contact an API, persist messages or send replies.
 
+## New v2 offline evaluation
+
+[Dashboard](https://lexxy72.github.io/lexxy72/care/benchmark-v2.html) · [Full experiment and plan](NEBIUS-EXPERIMENT.md) · [Frozen 60-case challenge](holdout-v2.json) · [Results (JSON)](benchmark-v2-results.json).
+
+```sh
+node benchmark-v2.cjs
+node --test test.cjs triage-v2.test.cjs compare-nebius.test.cjs
+node compare-nebius.cjs
+```
+
+Compared with the unchanged baseline, candidate correct routes on the new synthetic challenge improved 36/60 to 46/60, with missed required reviews 10/36 to 0/36. Unnecessary reviews remain 14/24; a conservative safety/coverage trade-off. New data is synthetic and author-created, frozen before candidate execution, not independent human validation. The original browser demo below remains unchanged. Remote model evaluation is deliberately opt-in and has only simulated-response tests.
+
 ## How to reproduce
 
 Open index.html in this folder alongside model.js. For the command line, use Node.js 22 or newer. No package installation required.
